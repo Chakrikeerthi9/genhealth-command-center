@@ -1,49 +1,80 @@
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-html {
-  height: 100%;
-}
-
 html,
 body {
   max-width: 100vw;
-  overflow-x: hidden;
 }
 
 body {
-  min-height: 100%;
-  display: flex;
-  flex-direction: column;
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  font-family: var(--font-inter), "Inter", system-ui, sans-serif;
+  background:
+    radial-gradient(oklch(75% 0.01 250 / 0.35) 1px, transparent 1px) 0 0 / 22px 22px,
+    linear-gradient(135deg, oklch(95% 0.05 150 / 0.7) 0%, oklch(97% 0.01 250 / 0.4) 45%, oklch(94% 0.045 230 / 0.7) 100%),
+    oklch(98% 0.003 250);
+  background-attachment: fixed;
+  color: oklch(22% 0.01 250);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 * {
   box-sizing: border-box;
-  padding: 0;
-  margin: 0;
 }
 
 a {
-  color: inherit;
+  color: oklch(52% 0.11 150);
   text-decoration: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
+a:hover {
+  color: oklch(46% 0.11 150);
+}
+
+::placeholder {
+  color: oklch(60% 0.01 250);
+}
+
+input,
+textarea,
+select,
+button {
+  font-family: inherit;
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
   }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+button {
+  border: none;
+  background: none;
+}
+
+.new-content-btn {
+  background: oklch(52% 0.11 150);
+}
+.new-content-btn:hover {
+  background: oklch(46% 0.11 150);
+}
+
+.board-card {
+  border: 1px solid oklch(90% 0.006 250);
+  transition: border-color 0.15s ease;
+}
+.board-card:hover {
+  border-color: oklch(78% 0.01 250);
+}
+
+.ai-generate-btn:hover:not(:disabled) {
+  background: oklch(94% 0.04 150);
+}
+
+.icon-btn:hover:not(:disabled) {
+  background: oklch(92% 0.006 250);
 }
